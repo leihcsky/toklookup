@@ -1,0 +1,67 @@
+﻿{
+  "ran_at": "2026-12-09T09:11:30.947Z",
+  "base_url": "https://toklookup.click",
+  "total": 5,
+  "passed": 5,
+  "pass_rate": 1,
+  "profile_success": 0,
+  "region_present_among_success": 0,
+  "region_availability": null,
+  "rows": [
+    {
+      "id": "n01",
+      "category": "not_found",
+      "tool": "profile",
+      "status": "not_found",
+      "http": 200,
+      "ms": 1794,
+      "ok": true,
+      "region": "n/a",
+      "note": "user_message_present"
+    },
+    {
+      "id": "n02",
+      "category": "not_found",
+      "tool": "profile",
+      "status": "not_found",
+      "http": 404,
+      "ms": 2428,
+      "ok": true,
+      "region": "n/a",
+      "note": "user_message_present"
+    },
+    {
+      "id": "n03",
+      "category": "not_found",
+      "tool": "profile",
+      "status": "not_found",
+      "http": 404,
+      "ms": 3648,
+      "ok": true,
+      "region": "n/a",
+      "note": "user_message_present"
+    },
+    {
+      "id": "s04",
+      "category": "story_sample",
+      "tool": "stories",
+      "status": "not_found",
+      "http": 404,
+      "ms": 2851,
+      "ok": true,
+      "region": "n/a",
+      "note": "user_message_present"
+    },
+    {
+      "id": "r04",
+      "category": "repost_sample",
+      "tool": "reposts",
+      "status": "not_found",
+      "http": 404,
+      "ms": 1961,
+      "ok": true,
+      "region": "n/a",
+      "note": "user_message_present"
+    }
+  ]
+}

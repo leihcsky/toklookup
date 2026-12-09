@@ -20,9 +20,13 @@ export function ProfileCard({ profile }: ProfileCardProps) {
     {
       label: "Region",
       value: formatRegion(profile.region),
-      hint: "Usually the account country, when TikTok includes it.",
+      hint: "From TikTok's public profile region field when present — usually the account country, not live GPS, residence, or nationality.",
     },
-    { label: "Account created", value: formatDate(profile.createdAt) },
+    {
+      label: "Account created",
+      value: formatDate(profile.createdAt),
+      hint: "From the public profile createTime when TikTok includes it. Blank means unavailable, not estimated.",
+    },
     {
       label: "Username last changed",
       value: formatDate(profile.usernameChangedAt),
@@ -125,7 +129,9 @@ export function ProfileCard({ profile }: ProfileCardProps) {
               <div key={item.label} className="min-w-0 rounded-2xl bg-zinc-50 px-3 py-3 sm:px-4 sm:py-4">
                 <dt className="flex items-start justify-between gap-2 text-[11px] font-medium uppercase leading-4 tracking-wide text-zinc-500 sm:text-xs">
                   {item.label}
-                  {item.copy ? <CopyButton value={item.copy} /> : null}
+                  {item.copy ? (
+                    <CopyButton value={item.copy} trackTool="user" />
+                  ) : null}
                 </dt>
                 <dd className="mt-1 break-all font-mono text-sm text-zinc-900">
                   {item.value ?? "—"}

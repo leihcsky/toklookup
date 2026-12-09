@@ -29,9 +29,20 @@ describe("normalizeUsername", () => {
 
   it("rejects empty or invalid values", () => {
     assert.equal(normalizeUsername(""), null);
+    assert.equal(normalizeUsername("   "), null);
     assert.equal(normalizeUsername("ab"), "ab");
     assert.equal(normalizeUsername("not a user!"), null);
     assert.equal(normalizeUsername("https://example.com/@mrbeast"), null);
+  });
+
+  it("trims spaces and strips extra @ / path noise", () => {
+    assert.equal(normalizeUsername("  @mrbeast  "), "mrbeast");
+    assert.equal(normalizeUsername("@@mrbeast"), "mrbeast");
+    assert.equal(
+      normalizeUsername("https://www.tiktok.com/@mrbeast/video/123"),
+      "mrbeast",
+    );
+    assert.equal(normalizeUsername("tiktok.com/@charlidamelio"), "charlidamelio");
   });
 });
 

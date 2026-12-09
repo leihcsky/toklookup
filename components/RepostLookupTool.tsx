@@ -5,6 +5,17 @@ import { ProfileStrip } from "@/components/ProfileStrip";
 import { RepostGrid } from "@/components/RepostGrid";
 import { SearchBox } from "@/components/SearchBox";
 import {
+  createLookupRequestGate,
+  trackLookupFailed,
+  trackLookupRetry,
+  trackLookupSubmit,
+  trackLookupSuccess,
+  trackNetworkFailed,
+  trackRepostLoad,
+  trackValidationError,
+} from "@/lib/analytics/lookup";
+import type { EntryPoint } from "@/lib/analytics/types";
+import {
   REPOST_SEARCHES_KEY,
   clearRecentSearches,
   forgetSearch,
@@ -15,7 +26,7 @@ import { REPOST_MESSAGES } from "@/lib/tiktok/messages";
 import type { LookupStatus, TikTokProfile, TikTokRepost } from "@/lib/tiktok/types";
 import { normalizeUsername } from "@/lib/tiktok/username";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 
 type ApiResponse = {
   success: boolean;
@@ -53,6 +64,7 @@ function RepostLookupToolInner() {
   const [cursor, setCursor] = useState<string | null>(null);
   const [hasMore, setHasMore] = useState(false);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
+  const gateRef = useRef(createLookupRequestGate());
 
   useEffect(() => {
     setRecentSearches(readRecentSearches(REPOST_SEARCHES_KEY));
@@ -62,20 +74,32 @@ function RepostLookupToolInner() {
     if (!usernameFromUrl) {
       return;
     }
-    void handleSubmit(usernameFromUrl);
+    void handleSubmit(usernameFromUrl, "deep_link");
     // Lookup once when the page is opened with a username.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [usernameFromUrl]);
 
-  async function handleSubmit(nextQuery = query) {
+  async function handleSubmit(
+    nextQuery = query,
+    entryPoint: EntryPoint = "form",
+  ) {
     const value = nextQuery.trim();
     if (!value) {
       setProfile(null);
       setReposts([]);
       setHasMore(false);
       setError(REPOST_MESSAGES.invalid_username);
+      trackValidationError("repost", entryPoint);
       return;
     }
+
+    const gate = gateRef.current;
+    if (gate.isBusy()) {
+      trackLookupRetry("repost");
+    }
+
+    const request = gate.begin();
+    trackLookupSubmit("repost", entryPoint);
 
     setQuery(value);
     setLoading(true);
@@ -87,8 +111,12 @@ function RepostLookupToolInner() {
         `/api/tiktok/reposts?username=${encodeURIComponent(value)}`,
       );
       const data = (await response.json()) as ApiResponse;
-      const attempted = data.profile?.username || normalizeUsername(value);
 
+      if (!gate.isCurrent(request.id)) {
+        return;
+      }
+
+      const attempted = data.profile?.username || normalizeUsername(value);
       if (attempted) {
         setRecentSearches((current) =>
           rememberSearch(attempted, current, REPOST_SEARCHES_KEY),
@@ -99,14 +127,76 @@ function RepostLookupToolInner() {
       setReposts(data.reposts ?? []);
       setHasMore(Boolean(data.hasMore && data.cursor));
       setCursor(data.cursor ?? null);
-      setError(data.status === "success" ? null : data.message || REPOST_MESSAGES.unavailable);
+
+      if (data.status === "success") {
+        setError(null);
+        const resultState =
+          (data.reposts?.length ?? 0) > 0 ? "complete" : "empty";
+        trackLookupSuccess({
+          toolType: "repost",
+          entryPoint,
+          startedAt: request.startedAt,
+          resultState,
+        });
+        trackRepostLoad({
+          ok: true,
+          entryPoint,
+          startedAt: request.startedAt,
+          resultState,
+        });
+      } else if (data.status === "no_reposts") {
+        setError(data.message || REPOST_MESSAGES.no_reposts);
+        setHasMore(false);
+        trackLookupSuccess({
+          toolType: "repost",
+          entryPoint,
+          startedAt: request.startedAt,
+          resultState: "empty",
+        });
+        trackRepostLoad({
+          ok: true,
+          entryPoint,
+          startedAt: request.startedAt,
+          resultState: "empty",
+        });
+      } else {
+        setError(data.message || REPOST_MESSAGES.unavailable);
+        trackLookupFailed({
+          toolType: "repost",
+          entryPoint,
+          startedAt: request.startedAt,
+          status: data.status || "unavailable",
+        });
+        trackRepostLoad({
+          ok: false,
+          entryPoint,
+          startedAt: request.startedAt,
+          status: data.status || "unavailable",
+        });
+      }
     } catch {
+      if (!gate.isCurrent(request.id)) {
+        return;
+      }
       setProfile(null);
       setReposts([]);
       setHasMore(false);
       setError(REPOST_MESSAGES.fetch_error);
+      trackNetworkFailed({
+        toolType: "repost",
+        entryPoint,
+        startedAt: request.startedAt,
+      });
+      trackRepostLoad({
+        ok: false,
+        entryPoint,
+        startedAt: request.startedAt,
+      });
     } finally {
-      setLoading(false);
+      if (gate.isCurrent(request.id)) {
+        gate.settle(request.id);
+        setLoading(false);
+      }
     }
   }
 
@@ -131,7 +221,10 @@ function RepostLookupToolInner() {
 
       setReposts((current) => {
         const known = new Set(current.map((item) => item.id));
-        return [...current, ...(data.reposts ?? []).filter((item) => !known.has(item.id))];
+        return [
+          ...current,
+          ...(data.reposts ?? []).filter((item) => !known.has(item.id)),
+        ];
       });
       setHasMore(Boolean(data.hasMore && data.cursor));
       setCursor(data.cursor ?? null);
@@ -152,8 +245,8 @@ function RepostLookupToolInner() {
         submitLabel="View Reposts"
         loadingLabel="Loading reposts…"
         onChange={setQuery}
-        onSubmit={() => handleSubmit()}
-        onSelectRecent={(username) => handleSubmit(`@${username}`)}
+        onSubmit={() => handleSubmit(query, "form")}
+        onSelectRecent={(username) => handleSubmit(`@${username}`, "recent")}
         onRemoveRecent={(username) =>
           setRecentSearches((current) =>
             forgetSearch(username, current, REPOST_SEARCHES_KEY),
@@ -166,7 +259,10 @@ function RepostLookupToolInner() {
       {error ? <ErrorMessage message={error} /> : null}
       {profile ? <ProfileStrip profile={profile} /> : null}
       {reposts.length > 0 ? (
-        <section className="space-y-4" aria-label={`Public reposts from @${profile?.username ?? ""}`}>
+        <section
+          className="space-y-4"
+          aria-label={`Public reposts from @${profile?.username ?? ""}`}
+        >
           <h2 className="text-sm font-semibold tracking-wide text-zinc-500 uppercase">
             Reposts · {reposts.length}
             {hasMore ? "+" : ""}
@@ -192,7 +288,9 @@ function RepostLookupToolInner() {
                 {loadingMore ? "Loading…" : "Load more"}
               </button>
             ) : (
-              <p className="text-sm text-zinc-500">You&apos;ve reached the end of the public reposts.</p>
+              <p className="text-sm text-zinc-500">
+                You&apos;ve reached the end of the public reposts.
+              </p>
             )}
           </div>
         </section>
