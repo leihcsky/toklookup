@@ -31,6 +31,8 @@ export type AnalyticsEventName =
   | "lookup_retry"
   | "region_found"
   | "region_missing"
+  | "posting_country_found"
+  | "posting_country_missing"
   | "story_load_success"
   | "story_load_failed"
   | "repost_load_success"

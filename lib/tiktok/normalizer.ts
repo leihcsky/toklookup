@@ -72,11 +72,71 @@ export function normalizeProfile(
     secUid: user.secUid?.trim() || null,
     language: user.language?.trim() || null,
     region: user.region?.trim() || null,
+    postingCountry: null,
+    postingCountrySampleSize: 0,
+    postingCountryShare: null,
     createdAt: unixToIso(user.createTime),
     usernameChangedAt: unixToIso(user.uniqueIdModifyTime),
     nicknameChangedAt: unixToIso(user.nickNameModifyTime),
     profileUrl: `https://www.tiktok.com/@${username}`,
     fetchedAt,
+  };
+}
+
+export type PostingCountryAggregate = {
+  postingCountry: string | null;
+  postingCountrySampleSize: number;
+  postingCountryShare: number | null;
+};
+
+/**
+ * Majority vote over ISO country codes from video `locationCreated`.
+ * Empty input or a top-place tie → postingCountry null (no guessing).
+ */
+export function aggregatePostingCountry(codes: string[]): PostingCountryAggregate {
+  const normalized = codes
+    .map((code) => code.trim().toUpperCase())
+    .filter((code) => /^[A-Z]{2}$/.test(code));
+
+  if (normalized.length === 0) {
+    return {
+      postingCountry: null,
+      postingCountrySampleSize: 0,
+      postingCountryShare: null,
+    };
+  }
+
+  const counts = new Map<string, number>();
+  for (const code of normalized) {
+    counts.set(code, (counts.get(code) ?? 0) + 1);
+  }
+
+  let bestCode: string | null = null;
+  let bestCount = 0;
+  let tied = false;
+
+  for (const [code, count] of counts) {
+    if (count > bestCount) {
+      bestCode = code;
+      bestCount = count;
+      tied = false;
+    } else if (count === bestCount) {
+      tied = true;
+    }
+  }
+
+  if (!bestCode || tied) {
+    return {
+      postingCountry: null,
+      postingCountrySampleSize: normalized.length,
+      postingCountryShare: null,
+    };
+  }
+
+  return {
+    postingCountry: bestCode,
+    postingCountrySampleSize: normalized.length,
+    postingCountryShare: bestCount / normalized.length,
   };
 }
 

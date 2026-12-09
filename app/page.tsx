@@ -28,8 +28,13 @@ const PROFILE_FIELDS = [
   { label: "Bio link", detail: "The public link on the profile, when present" },
   { label: "Language", detail: "The language set on the public profile" },
   {
-    label: "Region",
+    label: "Account region",
     detail: "The public profile region — often the account country — when present",
+  },
+  {
+    label: "Posted from",
+    detail:
+      "Majority upload country from recent public videos, when TikTok includes locationCreated",
   },
   { label: "Account created", detail: "The public account creation date" },
 ];
@@ -45,7 +50,7 @@ const STEPS = [
   },
   {
     title: "See public details",
-    body: "Display name, stats, User ID, and region appear on this page. Results are not saved as separate profile URLs.",
+    body: "Display name, stats, User ID, account region, and posted-from country appear on this page. Results are not saved as separate profile URLs.",
   },
 ];
 
@@ -97,9 +102,10 @@ export default function Home() {
         <p className="max-w-2xl text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8">
           Look up public TikTok profile information by username. No login, no
           app — paste a handle or profile URL and see what is already public,
-          including User ID and region. When a region is listed, it is usually
-          the account country. It also works as a TikTok region finder for that
-          public field.
+          including User ID, account region, and where recent public videos were
+          uploaded from. Account region is usually the account country when
+          TikTok shows it; Posted from is the upload country on recent videos.
+          It also works as a TikTok region finder for those public signals.
         </p>
         <ul className="flex flex-wrap gap-2">
           {HIGHLIGHTS.map((item) => (
@@ -122,8 +128,9 @@ export default function Home() {
         <p className="max-w-2xl text-zinc-600 leading-7">
           When the profile is public, TokLookup tries to return the same kind of
           fields you would see on the public web profile — including User ID,
-          language, and region. The public region is typically the account
-          country.
+          language, and account region — plus Posted from when recent public
+          videos include an upload country. Account region is typically the
+          account country; Posted from is not the same as live location.
         </p>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {PROFILE_FIELDS.map((field) => (
@@ -165,8 +172,9 @@ export default function Home() {
           </h2>
           <p className="text-sm leading-7 text-zinc-600">
             TokLookup is a TikTok User Finder for information that is already
-            public on the web, including region when TikTok shows it. It does
-            not sign in to TikTok, open private accounts, or download videos.
+            public on the web, including account region and recent video upload
+            country when available. It does not sign in to TikTok, open private
+            accounts, or download videos.
             For currently active public stories you can watch anonymously, use
             the{" "}
             <Link
@@ -184,9 +192,10 @@ export default function Home() {
           </h2>
           <p className="text-sm leading-7 text-zinc-600">
             Check a public handle, confirm a display name or verification badge,
-            or read the User ID without opening the TikTok app. If the profile
-            lists a region, you can also see the account country. If the account
-            is private or missing, the tool says so instead of guessing.
+            or read the User ID without opening the TikTok app. Use Account
+            region and Posted from as separate country signals when present. If
+            the account is private or a field is missing, the tool says so
+            instead of guessing.
           </p>
         </div>
       </section>

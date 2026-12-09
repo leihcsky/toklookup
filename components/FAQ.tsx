@@ -7,7 +7,7 @@ export const FAQS = [
   {
     question: "Where does the profile data come from?",
     answer:
-      "TokLookup reads the public TikTok profile page for that username and shows fields that page already exposes, such as bio, follower counts, User ID, and region. It does not log in to TikTok, and it does not collect data from private profiles.",
+      "TokLookup reads the public TikTok profile page for that username and shows fields that page already exposes, such as bio, follower counts, User ID, and account region. When useful, it also checks recent public videos for an upload country (Posted from). It does not log in to TikTok, and it does not collect data from private profiles.",
   },
   {
     question: "Do I need to log in?",
@@ -32,17 +32,22 @@ export const FAQS = [
   {
     question: "Can I see which country a TikTok account is from?",
     answer:
-      "Often yes. If the public profile includes a region, TokLookup shows it, and that region is usually the account country. It is not GPS, live location, or an IP lookup, and private accounts stay closed.",
+      "Often yes, via two separate signals. Account region comes from the public profile region field when TikTok includes it. Posted from is the majority upload country on recent public videos (locationCreated). Neither is GPS, live location, or an IP lookup, and private accounts stay closed.",
   },
   {
     question: "Can I use this as a TikTok region finder?",
     answer:
-      "Yes. TokLookup shows the public region when TikTok includes it. People often use that region to tell which country the account is associated with. If the field is missing, it stays blank.",
+      "Yes. TokLookup shows Account region when the public profile includes it, and Posted from when recent public videos carry an upload country. People often use those signals to tell which country an account is associated with or posts from. If a signal is missing, that field stays blank.",
+  },
+  {
+    question: "What is the difference between Account region and Posted from?",
+    answer:
+      "Account region is TikTok's public profile region field when present — often the account country from registration signals. Posted from is inferred from locationCreated on recent public videos: the country those videos were uploaded from for distribution. They can differ after travel, relocation, or team posting, and Posted from needs public videos.",
   },
   {
     question: "Why is some information missing?",
     answer:
-      "Fields such as a bio link or region only appear when TikTok includes them on the public profile. If a field is blank, it was not available in that public data.",
+      "Fields such as a bio link or Account region only appear when TikTok includes them on the public profile. Posted from stays blank when there are no recent public videos with an upload country, or when that data cannot be read. If a field is blank, it was not available — TokLookup does not guess.",
   },
   {
     question: "Can I watch public TikTok stories from here?",

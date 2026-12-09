@@ -137,6 +137,15 @@ export function trackRegionAvailability(region: string | null | undefined): void
   });
 }
 
+export function trackPostingCountryAvailability(
+  postingCountry: string | null | undefined,
+): void {
+  const hasCountry = Boolean(postingCountry && postingCountry.trim());
+  track(hasCountry ? "posting_country_found" : "posting_country_missing", {
+    tool_type: "user",
+  });
+}
+
 export function trackStoryLoad(options: {
   ok: boolean;
   entryPoint: EntryPoint;

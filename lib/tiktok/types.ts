@@ -13,6 +13,12 @@ export interface TikTokProfile {
   secUid: string | null;
   language: string | null;
   region: string | null;
+  /** Majority upload country from recent public videos (`locationCreated`). */
+  postingCountry: string | null;
+  /** Count of recent public videos that included `locationCreated`. */
+  postingCountrySampleSize: number;
+  /** Share of the sample that matched `postingCountry` (0–1), or null if none. */
+  postingCountryShare: number | null;
   createdAt: string | null;
   usernameChangedAt: string | null;
   nicknameChangedAt: string | null;

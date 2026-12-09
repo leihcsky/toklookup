@@ -10,6 +10,7 @@ import {
   trackLookupSubmit,
   trackLookupSuccess,
   trackNetworkFailed,
+  trackPostingCountryAvailability,
   trackRegionAvailability,
   trackValidationError,
 } from "@/lib/analytics/lookup";
@@ -115,6 +116,7 @@ function LookupToolInner() {
           resultState: found.userId ? "complete" : "partial",
         });
         trackRegionAvailability(found.region);
+        trackPostingCountryAvailability(found.postingCountry);
       } else {
         const attempted = normalizeUsername(value);
         if (attempted) {

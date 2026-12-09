@@ -18,9 +18,14 @@ export function ProfileCard({ profile }: ProfileCardProps) {
     },
     { label: "Language", value: formatLanguage(profile.language) },
     {
-      label: "Region",
+      label: "Account region",
       value: formatRegion(profile.region),
       hint: "From TikTok's public profile region field when present — usually the account country, not live GPS, residence, or nationality.",
+    },
+    {
+      label: "Posted from",
+      value: formatRegion(profile.postingCountry),
+      hint: postingCountryHint(profile),
     },
     {
       label: "Account created",
@@ -148,6 +153,21 @@ export function ProfileCard({ profile }: ProfileCardProps) {
       </div>
     </article>
   );
+}
+
+function postingCountryHint(profile: TikTokProfile): string {
+  const sample = profile.postingCountrySampleSize;
+  if (!profile.postingCountry || sample <= 0) {
+    return "Majority upload country from recent public videos (TikTok locationCreated) when available. Not live location or the registered account region. Blank if there are no public videos with that field.";
+  }
+
+  const share =
+    profile.postingCountryShare !== null && profile.postingCountryShare !== undefined
+      ? Math.round(profile.postingCountryShare * 100)
+      : null;
+  const shareText = share !== null ? ` (${share}% of sample)` : "";
+
+  return `From locationCreated on ${sample} recent public video${sample === 1 ? "" : "s"}${shareText}. Upload country for distribution — not live location or registered account region.`;
 }
 
 function displayLink(url: string): string {

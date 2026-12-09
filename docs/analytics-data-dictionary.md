@@ -29,7 +29,8 @@
 | `lookup_success` | 每次成功终态（含空结果 `no_stories` / `no_reposts`） | **唯一**建议关键事件；成功率分子 |
 | `lookup_failed` | 每次失败终态 | 成功率分母的失败部分 |
 | `lookup_retry` | 上一请求未结束时再次提交 | 体验/急躁点击 |
-| `region_found` / `region_missing` | 仅 User Finder **成功**拿到 profile 后 | 地区可用率 |
+| `region_found` / `region_missing` | 仅 User Finder **成功**拿到 profile 后（`profile.region`） | 账号地区可用率 |
+| `posting_country_found` / `posting_country_missing` | 仅 User Finder **成功**拿到 profile 后（是否有 `postingCountry`；不发送国家码） | 发帖国可用率 |
 | `story_load_success` / `story_load_failed` | Story API 可解析成功或失败 | 工具细分；勿标关键事件 |
 | `repost_load_success` / `repost_load_failed` | Repost 首屏同理 | 同上 |
 | `copy_result` | 复制 User ID 等（无字段内容） | 可选参与度 |
@@ -52,6 +53,7 @@
 | 成功率 | `lookup_success` / (`lookup_success`+`lookup_failed`) | 事件（亦可做会话版） |
 | 终态覆盖率 | (`lookup_success`+`lookup_failed`) / `lookup_submit` | 事件 |
 | 地区可用率 | `region_found` / (`region_found`+`region_missing`) | 事件 |
+| 发帖国可用率 | `posting_country_found` / (`posting_country_found`+`posting_country_missing`) | 事件 |
 | 空结果率 | `lookup_success` 且 `result_state=empty` / 全部 `lookup_success` | 事件 |
 
 上游限流（`error_type=rate_limited`）与 `upstream` **单独报告**，不并入“产品逻辑失败”叙事。
