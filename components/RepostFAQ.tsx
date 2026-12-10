@@ -1,38 +1,38 @@
 export const REPOST_FAQS = [
   {
-    question: "What is a TikTok repost viewer?",
+    question: "How do I see someone’s TikTok reposts?",
     answer:
-      "It is a tool that lists the videos an account has reposted on TikTok, the same ones that appear on its Reposts tab. TokLookup's version runs in your browser, so you can browse and watch public reposts without opening the app or logging in.",
+      "Paste their public username, @handle, or profile URL into this TikTok repost viewer and tap View Reposts. When the account keeps its Reposts tab public, you get the same public reposts newest first, and you can watch them here without opening the TikTok app.",
   },
   {
-    question: "How do I see someone's reposts on TikTok?",
+    question: "Why can’t I see reposts on TikTok on desktop / PC?",
     answer:
-      "Paste their public username, @handle, or profile URL and tap View Reposts. TokLookup lists the videos that account has reposted, newest first, as far as TikTok makes them public.",
+      "TikTok’s Reposts tab is often missing or thinner on the website than in the app. If the profile shows no Reposts tab in a browser, try the app — or use this page to load public reposts by username when TikTok still exposes them.",
   },
   {
-    question: "Do I need to log in to use this Repost Viewer?",
+    question: "Why are there no reposts here?",
     answer:
-      "No. You browse public reposts here without a TikTok login, so the lookup is not tied to a TikTok account of yours.",
-  },
-  {
-    question: "Why can't I see any reposts?",
-    answer:
-      "The account may not have reposted anything, it may have hidden its Reposts tab, or it may be private. The username may also be wrong. TokLookup does not guess or fill those gaps.",
+      "Common reasons: the account never reposted anything, it hid the Reposts tab, the account is private, the username is wrong, or TikTok returned an empty public list. A blank result is not proof the person never reposted in the past.",
   },
   {
     question: "Can I see reposts from a private account?",
     answer:
-      "No. Private accounts and hidden Reposts tabs stay closed. Only reposts TikTok already shows publicly are listed.",
+      "No. Private accounts stay closed unless you are an approved follower inside TikTok. This tool only lists reposts TikTok already makes public.",
   },
   {
-    question: "Can I watch reposted videos without leaving this page?",
+    question: "Will they know I checked their reposts?",
     answer:
-      "Yes. Tap a cover to open it in a vertical player, and use the arrows or your keyboard to move through the list. Photo posts open as a swipeable set of images. Each repost also has an Open on TikTok button that goes to the original creator's post.",
+      "The lookup runs without your TikTok login, so it is not attributed to your TikTok username. If you later open a video on TikTok itself while signed in, that separate visit follows TikTok’s normal rules.",
   },
   {
-    question: "Why does Load more stop?",
+    question: "What is a TikTok repost (vs a Duet or Stitch)?",
     answer:
-      "TikTok returns reposts in pages. When there are no more public pages for that account, the list ends. Very old reposts may not be returned.",
+      "A repost shares someone else’s video to your followers and files it on your Reposts tab without filming a new clip. A Duet or Stitch creates a new video reacting to or remixing the original. This viewer lists reposts only.",
+  },
+  {
+    question: "Do I need to follow them to see reposts?",
+    answer:
+      "No. For a public account with a visible Reposts tab, you do not need to follow, subscribe, or log in. Hidden tabs and private accounts remain unavailable.",
   },
 ];
 
@@ -40,7 +40,7 @@ export function RepostFAQ() {
   return (
     <section className="space-y-4">
       <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
-        TikTok Repost Viewer FAQ
+        TikTok repost viewer FAQ
       </h2>
       <div className="divide-y divide-zinc-200 overflow-hidden rounded-3xl border border-zinc-200 bg-white">
         {REPOST_FAQS.map((item) => (

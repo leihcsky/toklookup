@@ -56,16 +56,22 @@ export const homeMetadata = pageMetadata({
   absoluteTitle: true,
 });
 
-export const STORY_SEO = {
-  title: "TikTok Story Viewer | Watch Public Stories Anonymously",
+export const REGION_SEO = {
+  title: "TikTok Region Finder – Check Account Country or Region",
   description:
-    "Watch currently active public TikTok stories anonymously. Preview or download by username or profile URL, with no login. Private and expired stories stay unavailable.",
+    "Free TikTok region finder / country checker. Find a public account’s country by username or profile URL. See account region and upload country. No login.",
+} as const;
+
+export const STORY_SEO = {
+  title: "TikTok Story Viewer | Watch Stories Anonymously, No Login",
+  description:
+    "Free TikTok story viewer. Watch active public stories anonymously by username or URL. Preview or download when live. No login. Private and expired stay closed.",
 } as const;
 
 export const REPOST_SEO = {
-  title: "TikTok Repost Viewer | See Public Reposts, No Login",
+  title: "TikTok Repost Viewer | See Someone’s Reposts, No Login",
   description:
-    "Free TikTok Repost Viewer: see what any public account has reposted. Enter a username to browse and watch public TikTok reposts anonymously, no login needed.",
+    "Free TikTok repost viewer. See what a public account reposted by username or URL. Browse and watch without login or follow. Hidden tabs stay closed.",
 } as const;
 
 export const repostMetadata = pageMetadata({
@@ -79,5 +85,12 @@ export const storyMetadata = pageMetadata({
   title: STORY_SEO.title,
   description: STORY_SEO.description,
   path: "/tiktok-story-viewer",
+  absoluteTitle: true,
+});
+
+export const regionMetadata = pageMetadata({
+  title: REGION_SEO.title,
+  description: REGION_SEO.description,
+  path: "/tiktok-region-finder",
   absoluteTitle: true,
 });

@@ -9,24 +9,24 @@ import Link from "next/link";
 export const metadata: Metadata = storyMetadata;
 
 const HIGHLIGHTS = [
-  "No login",
   "Watch anonymously",
-  "Public stories only",
+  "No TikTok login",
+  "Active public stories",
   "Download when available",
 ];
 
 const STEPS = [
   {
-    title: "Enter a public username",
-    body: "Paste a TikTok username, @handle, or public profile URL.",
+    title: "Copy the username",
+    body: "Take the @handle from the profile, or copy the public profile link from Share in the app.",
   },
   {
-    title: "Read active public stories",
-    body: "TokLookup looks up that public account and checks for stories that are still live, usually for about 24 hours.",
+    title: "Paste it into this story viewer",
+    body: "Enter the username or profile URL above. No TikTok account or app install is required.",
   },
   {
-    title: "Preview or download",
-    body: "Tap a story cover to open it in a vertical player. You watch it here without a TikTok login. Download from there if a public file is available. Private and expired stories are not shown.",
+    title: "Preview the live story",
+    body: "If a public story is active (usually within about 24 hours), open the cover to watch here. Download when a public file is returned. Private, Friends-only, and expired stories stay closed.",
   },
 ];
 
@@ -45,6 +45,23 @@ const jsonLd = {
         price: "0",
         priceCurrency: "USD",
       },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: siteUrl("/"),
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "TikTok Story Viewer",
+          item: siteUrl("/tiktok-story-viewer"),
+        },
+      ],
     },
     {
       "@type": "FAQPage",
@@ -76,11 +93,10 @@ export default function StoryViewerPage() {
           TikTok Story Viewer
         </h1>
         <p className="max-w-2xl text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8">
-          Watch currently active public TikTok stories anonymously in your
-          browser. No login, no app — paste a handle or profile URL. You are
-          not viewing under a TikTok account of yours. If a public story is
-          live, you can preview it here and download the file. Private, Friends,
-          and expired stories stay closed.
+          Free TikTok story viewer: watch currently active public stories
+          anonymously by username or profile URL. No login. Preview live
+          stories in your browser and download when available. Private,
+          Friends-only, and expired stories stay unavailable.
         </p>
         <ul className="flex flex-wrap gap-2">
           {HIGHLIGHTS.map((item) => (
@@ -92,13 +108,12 @@ export default function StoryViewerPage() {
             </li>
           ))}
         </ul>
-        <RelatedTools current="stories" />
         <StoryLookupTool />
       </section>
 
       <section className="space-y-4">
         <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
-          How this Story Viewer works
+          How to watch TikTok stories anonymously
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
           {STEPS.map((step, index) => (
@@ -119,32 +134,39 @@ export default function StoryViewerPage() {
       <section className="grid gap-8 rounded-3xl border border-zinc-200 bg-white p-5 sm:grid-cols-2 sm:p-8">
         <div className="space-y-3">
           <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
-            Watch without an account
+            What this story viewer can and cannot do
           </h2>
           <p className="text-sm leading-7 text-zinc-600">
-            You watch public stories here anonymously: no TikTok login, and the
-            lookup is not tied to your username. This tool only requests stories
-            TikTok already makes public. It does not open private accounts or
-            recover stories after they expire. Need profile fields such as User
-            ID or region instead? Use the{" "}
-            <Link className="font-medium text-teal-800 underline" href="/">
-              TikTok User Finder
-            </Link>
-            .
+            It loads public, currently active stories without your TikTok
+            account. It cannot open private profiles, Friends-only stories, or
+            anything after the usual ~24-hour window. Empty results usually mean
+            there is no live public story — not that the tool is guessing.
           </p>
         </div>
         <div className="space-y-3">
           <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
-            About downloads
+            Downloads and related tools
           </h2>
           <p className="text-sm leading-7 text-zinc-600">
-            Download is limited to the public story files returned by this page.
-            Only save stories you have a right to keep. TokLookup is not a
-            general TikTok video downloader and is not affiliated with TikTok.
+            Download only the public story file this page returns, and only if
+            you have a right to keep it. Need User ID or country instead? Use
+            the{" "}
+            <Link className="font-medium text-teal-800 underline" href="/">
+              TikTok User Finder
+            </Link>{" "}
+            or{" "}
+            <Link
+              className="font-medium text-teal-800 underline"
+              href="/tiktok-region-finder"
+            >
+              TikTok Region Finder
+            </Link>
+            .
           </p>
         </div>
       </section>
 
+      <RelatedTools current="stories" />
       <StoryFAQ />
     </main>
   );

@@ -193,8 +193,15 @@ export default function Home() {
           <p className="text-sm leading-7 text-zinc-600">
             Check a public handle, confirm a display name or verification badge,
             or read the User ID without opening the TikTok app. Use Account
-            region and Posted from as separate country signals when present. If
-            the account is private or a field is missing, the tool says so
+            region and Posted from as separate country signals when present.
+            Prefer a country-focused view? Open the{" "}
+            <Link
+              href="/tiktok-region-finder"
+              className="font-medium text-teal-800 underline"
+            >
+              TikTok Region Finder
+            </Link>
+            . If the account is private or a field is missing, the tool says so
             instead of guessing.
           </p>
         </div>

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { formatRegion, regionFlagEmoji } from "../lib/format";
 import { aggregatePostingCountry } from "../lib/tiktok/normalizer";
 import {
   extractLocationCreatedFromVideoHtml,
@@ -86,6 +87,20 @@ describe("extractLocationCreatedFromVideoHtml", () => {
   it("falls back to a raw locationCreated match", () => {
     const html = `<html>"locationCreated":"gb"</html>`;
     assert.equal(extractLocationCreatedFromVideoHtml(html), "GB");
+  });
+});
+
+describe("formatRegion and regionFlagEmoji", () => {
+  it("formats ISO codes with English names", () => {
+    assert.equal(formatRegion("us"), "United States (US)");
+    assert.equal(formatRegion(null), "—");
+  });
+
+  it("builds regional-indicator flags", () => {
+    assert.equal(regionFlagEmoji("US"), "🇺🇸");
+    assert.equal(regionFlagEmoji("gb"), "🇬🇧");
+    assert.equal(regionFlagEmoji(null), null);
+    assert.equal(regionFlagEmoji("USA"), null);
   });
 });
 

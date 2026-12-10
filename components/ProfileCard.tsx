@@ -1,15 +1,23 @@
 import { formatDate, formatLanguage, formatRegion } from "@/lib/format";
 import type { TikTokProfile } from "@/lib/tiktok/types";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { CopyButton } from "./CopyButton";
 import { ProfileStats } from "./ProfileStats";
+import { RegionFlag } from "./RegionFlag";
 
 type ProfileCardProps = {
   profile: TikTokProfile;
 };
 
 export function ProfileCard({ profile }: ProfileCardProps) {
-  const accountDetails = [
+  const accountDetails: Array<{
+    label: string;
+    value: string | null;
+    copy?: string | null;
+    leading?: ReactNode;
+    hint?: string;
+  }> = [
     {
       label: "User ID",
       value: profile.userId,
@@ -20,11 +28,13 @@ export function ProfileCard({ profile }: ProfileCardProps) {
     {
       label: "Account region",
       value: formatRegion(profile.region),
+      leading: <RegionFlag code={profile.region} />,
       hint: "From TikTok's public profile region field when present — usually the account country, not live GPS, residence, or nationality.",
     },
     {
       label: "Posted from",
       value: formatRegion(profile.postingCountry),
+      leading: <RegionFlag code={profile.postingCountry} />,
       hint: postingCountryHint(profile),
     },
     {
@@ -77,14 +87,20 @@ export function ProfileCard({ profile }: ProfileCardProps) {
             </div>
             <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto">
               <Link
-                href={`/tiktok-story-viewer?username=${encodeURIComponent(profile.username)}`}
+                href={`/tiktok-region-finder?username=${encodeURIComponent(profile.username)}`}
                 className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-xl bg-teal-800 px-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700"
+              >
+                Check region
+              </Link>
+              <Link
+                href={`/tiktok-story-viewer?username=${encodeURIComponent(profile.username)}`}
+                className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-xl border border-teal-800/25 bg-teal-50 px-3.5 text-sm font-semibold text-teal-900 transition hover:border-teal-800/40 hover:bg-teal-100"
               >
                 View stories
               </Link>
               <Link
                 href={`/tiktok-repost-viewer?username=${encodeURIComponent(profile.username)}`}
-                className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-xl border border-teal-800/25 bg-teal-50 px-3.5 text-sm font-semibold text-teal-900 transition hover:border-teal-800/40 hover:bg-teal-100"
+                className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 text-sm font-semibold text-zinc-700 transition hover:border-zinc-300 hover:bg-white hover:text-zinc-900"
               >
                 View reposts
               </Link>
@@ -138,8 +154,9 @@ export function ProfileCard({ profile }: ProfileCardProps) {
                     <CopyButton value={item.copy} trackTool="user" />
                   ) : null}
                 </dt>
-                <dd className="mt-1 break-all font-mono text-sm text-zinc-900">
-                  {item.value ?? "—"}
+                <dd className="mt-1 flex flex-wrap items-center gap-2 break-all font-mono text-sm text-zinc-900">
+                  {item.leading}
+                  <span>{item.value ?? "—"}</span>
                 </dd>
                 {item.hint ? (
                   <p className="mt-2 text-xs font-sans font-normal leading-5 normal-case tracking-normal text-zinc-500">

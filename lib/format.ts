@@ -93,3 +93,18 @@ export function formatRegion(code: string | null): string {
     return code;
   }
 }
+
+/** Regional-indicator flag emoji for a 2-letter ISO country code, or null. */
+export function regionFlagEmoji(code: string | null | undefined): string | null {
+  if (!code) {
+    return null;
+  }
+  const normalized = code.trim().toUpperCase();
+  if (!/^[A-Z]{2}$/.test(normalized)) {
+    return null;
+  }
+  const base = 0x1f1e6;
+  return String.fromCodePoint(
+    ...[...normalized].map((char) => base + char.charCodeAt(0) - 65),
+  );
+}

@@ -130,19 +130,23 @@ export function trackNetworkFailed(options: {
   });
 }
 
-export function trackRegionAvailability(region: string | null | undefined): void {
+export function trackRegionAvailability(
+  region: string | null | undefined,
+  toolType: ToolType = "user",
+): void {
   const hasRegion = Boolean(region && region.trim());
   track(hasRegion ? "region_found" : "region_missing", {
-    tool_type: "user",
+    tool_type: toolType,
   });
 }
 
 export function trackPostingCountryAvailability(
   postingCountry: string | null | undefined,
+  toolType: ToolType = "user",
 ): void {
   const hasCountry = Boolean(postingCountry && postingCountry.trim());
   track(hasCountry ? "posting_country_found" : "posting_country_missing", {
-    tool_type: "user",
+    tool_type: toolType,
   });
 }
 

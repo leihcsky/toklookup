@@ -9,13 +9,17 @@ export function SiteFooter() {
             TokLookup is an independent third-party service and is not affiliated
             with, endorsed by, or sponsored by TikTok or ByteDance. It only
             attempts to retrieve publicly available profile information,
-            currently active public stories, and public reposts.
+            country or region signals, currently active public stories, and
+            public reposts.
           </p>
           <p className="text-zinc-500">© {new Date().getFullYear()} TokLookup</p>
         </div>
         <div className="flex flex-wrap gap-x-4 gap-y-2">
           <Link href="/" className="py-1 hover:text-zinc-900">
             User Finder
+          </Link>
+          <Link href="/tiktok-region-finder" className="py-1 hover:text-zinc-900">
+            Region Finder
           </Link>
           <Link href="/tiktok-story-viewer" className="py-1 hover:text-zinc-900">
             Story Viewer

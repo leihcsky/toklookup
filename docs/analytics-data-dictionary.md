@@ -39,7 +39,7 @@
 
 | 属性 | 取值 |
 | --- | --- |
-| `tool_type` | `user` \| `story` \| `repost` |
+| `tool_type` | `user` \| `region` \| `story` \| `repost` |
 | `entry_point` | `form` \| `deep_link` \| `recent` |
 | `error_type` | `not_found` \| `private_or_unavailable` \| `rate_limited` \| `upstream` \| `timeout` \| `network` \| `unknown` |
 | `result_state` | `complete` \| `partial` \| `empty` |

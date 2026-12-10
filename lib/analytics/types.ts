@@ -1,4 +1,4 @@
-export type ToolType = "user" | "story" | "repost";
+export type ToolType = "user" | "region" | "story" | "repost";
 
 export type EntryPoint = "form" | "deep_link" | "recent";
 

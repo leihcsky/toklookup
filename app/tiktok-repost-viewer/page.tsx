@@ -9,39 +9,24 @@ import Link from "next/link";
 export const metadata: Metadata = repostMetadata;
 
 const HIGHLIGHTS = [
-  "No login",
-  "Browse anonymously",
-  "Public reposts only",
+  "See what they reposted",
+  "No login / no follow",
+  "Public Reposts tab only",
   "Watch in the browser",
-];
-
-const REPOST_FIELDS = [
-  {
-    label: "Reposted videos",
-    detail: "Every public repost, laid out in a grid like the Reposts tab on TikTok",
-  },
-  {
-    label: "Original creator",
-    detail: "The @username of the person who made each reposted video",
-  },
-  { label: "Captions", detail: "The caption the original creator wrote" },
-  { label: "Plays and likes", detail: "Public play and like counts for each repost" },
-  { label: "Photo posts", detail: "Reposted photo carousels, viewable image by image" },
-  { label: "Older reposts", detail: "Load more to go further back through the list" },
 ];
 
 const STEPS = [
   {
-    title: "Enter a public username",
-    body: "Paste a TikTok username, @handle, or public profile URL, then tap View Reposts.",
+    title: "Enter the public username",
+    body: "Paste a TikTok @handle or profile URL, then tap View Reposts.",
   },
   {
-    title: "Browse their reposts",
-    body: "TokLookup reads the reposts TikTok already shows on that public profile and lists them newest first.",
+    title: "Browse their public reposts",
+    body: "When the Reposts tab is public, you see the same shared videos newest first — including original creator and captions when TikTok provides them.",
   },
   {
-    title: "Watch without leaving",
-    body: "Tap a cover to play the repost in a vertical player, then move up or down through the list. Load more brings in older reposts.",
+    title: "Watch without the app",
+    body: "Tap a cover to play here. Load more for older public pages. Hidden Reposts tabs and private accounts stay closed.",
   },
 ];
 
@@ -55,12 +40,28 @@ const jsonLd = {
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Any",
       description: REPOST_SEO.description,
-      featureList: REPOST_FIELDS.map((field) => field.label),
       offers: {
         "@type": "Offer",
         price: "0",
         priceCurrency: "USD",
       },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: siteUrl("/"),
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "TikTok Repost Viewer",
+          item: siteUrl("/tiktok-repost-viewer"),
+        },
+      ],
     },
     {
       "@type": "FAQPage",
@@ -92,11 +93,9 @@ export default function RepostViewerPage() {
           TikTok Repost Viewer
         </h1>
         <p className="max-w-2xl text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8">
-          This TikTok Repost Viewer shows which videos a public account has
-          reposted. No login, no app — paste a handle or profile URL, browse
-          their reposts in a grid like the Reposts tab on TikTok, and watch
-          them right here. Hidden Reposts tabs and private accounts stay
-          closed.
+          Free TikTok repost viewer: see what a public account has reposted by
+          username or profile URL. No login and no follow required. Browse and
+          watch public reposts in your browser when the Reposts tab is visible.
         </p>
         <ul className="flex flex-wrap gap-2">
           {HIGHLIGHTS.map((item) => (
@@ -108,35 +107,12 @@ export default function RepostViewerPage() {
             </li>
           ))}
         </ul>
-        <RelatedTools current="reposts" />
         <RepostLookupTool />
       </section>
 
       <section className="space-y-4">
         <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
-          What the TikTok Repost Viewer shows
-        </h2>
-        <p className="max-w-2xl text-zinc-600 leading-7">
-          When an account keeps its Reposts tab public, you see the same
-          reposts you would find on its TikTok profile, plus who originally
-          posted each one.
-        </p>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-          {REPOST_FIELDS.map((field) => (
-            <div
-              key={field.label}
-              className="rounded-2xl border border-zinc-200 bg-white px-3 py-3 sm:px-4 sm:py-4"
-            >
-              <h3 className="font-semibold text-zinc-900">{field.label}</h3>
-              <p className="mt-1 text-sm leading-6 text-zinc-600">{field.detail}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="space-y-4">
-        <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
-          How to see someone&apos;s reposts on TikTok
+          How to see someone’s TikTok reposts
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
           {STEPS.map((step, index) => (
@@ -157,37 +133,45 @@ export default function RepostViewerPage() {
       <section className="grid gap-8 rounded-3xl border border-zinc-200 bg-white p-5 sm:grid-cols-2 sm:p-8">
         <div className="space-y-3">
           <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
-            Public reposts only
+            Why the Reposts tab is often missing
           </h2>
           <p className="text-sm leading-7 text-zinc-600">
-            TikTok lets each account choose whether its Reposts tab is visible.
-            This repost viewer only lists reposts TikTok already shows
-            publicly. It does not sign in to TikTok, open private accounts, or
-            reveal a hidden Reposts tab.
+            On desktop TikTok, the Reposts tab is frequently absent even when
+            the same profile shows it in the app. An account can also hide the
+            tab or simply have no reposts. This page only surfaces what TikTok
+            already makes public — it cannot unlock a hidden list.
           </p>
         </div>
         <div className="space-y-3">
           <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
-            More public lookups
+            Public data only
           </h2>
           <p className="text-sm leading-7 text-zinc-600">
-            Need User ID or region? Use the{" "}
+            No private accounts. No forced follow. Empty means unavailable, not
+            invented. Need User ID, country, or live stories instead? Open the{" "}
             <Link className="font-medium text-teal-800 underline" href="/">
               TikTok User Finder
             </Link>
-            . Want to watch currently active public stories anonymously? Open
-            the{" "}
+            ,{" "}
+            <Link
+              className="font-medium text-teal-800 underline"
+              href="/tiktok-region-finder"
+            >
+              Region Finder
+            </Link>
+            , or{" "}
             <Link
               className="font-medium text-teal-800 underline"
               href="/tiktok-story-viewer"
             >
-              TikTok Story Viewer
+              Story Viewer
             </Link>
             .
           </p>
         </div>
       </section>
 
+      <RelatedTools current="reposts" />
       <RepostFAQ />
     </main>
   );
