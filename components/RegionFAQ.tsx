@@ -25,6 +25,11 @@ export const REGION_FAQS = [
       "TikTok often hides the public profile region field. Posted from also needs recent public videos that include an upload country. If both are blank, the data was not available — TokLookup does not invent a country.",
   },
   {
+    question: "Is the region here the same as on the TikTok User Finder?",
+    answer:
+      "Yes — the same public Account region and Posted from signals. This page is focused only on those country fields. The User Finder on the home page shows them plus User ID, bio, stats, and other public profile details.",
+  },
+  {
     question: "How do I check my own TikTok account region?",
     answer:
       "In the TikTok app: Profile → Menu → Settings and privacy → Account → User information → Account region. That in-app value is only for the logged-in owner. This free region finder is for looking up other public accounts (and your public signals the same way).",

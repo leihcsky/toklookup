@@ -20,6 +20,11 @@ export const STORY_FAQS = [
       "No. Private accounts and Friends-only stories are not public. A legitimate story viewer cannot bypass that.",
   },
   {
+    question: "How is this different from watching a normal TikTok video?",
+    answer:
+      "Feed videos stay on the profile until the creator removes them. Stories are temporary posts that usually last about 24 hours. This page is only for those short-lived public stories — not a permanent video library or For You browser.",
+  },
+  {
     question: "How do I watch someone’s TikTok story by username?",
     answer:
       "Copy their @handle or public profile URL, paste it above, and tap the lookup button. If a public story is live, you can preview it here and download the file when TikTok returns one.",

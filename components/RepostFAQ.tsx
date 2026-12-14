@@ -30,6 +30,16 @@ export const REPOST_FAQS = [
       "A repost shares someone else’s video to your followers and files it on your Reposts tab without filming a new clip. A Duet or Stitch creates a new video reacting to or remixing the original. This viewer lists reposts only.",
   },
   {
+    question: "Are reposts shown newest first?",
+    answer:
+      "Yes. When TikTok returns a public list, this page shows reposts newest first. Use Load more for older public pages when more results are available.",
+  },
+  {
+    question: "Can I see very old reposts?",
+    answer:
+      "Only if TikTok still returns them in the public pages. Very old items may drop off. A blank or short list does not guarantee a complete lifetime history.",
+  },
+  {
     question: "Do I need to follow them to see reposts?",
     answer:
       "No. For a public account with a visible Reposts tab, you do not need to follow, subscribe, or log in. Hidden tabs and private accounts remain unavailable.",
